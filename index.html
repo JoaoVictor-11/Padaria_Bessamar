@@ -20,10 +20,11 @@
 <meta name="twitter:title" content="Padaria Bessamar | Jardim Oceania, João Pessoa – PB">
 <meta name="twitter:description" content="Pão francês fresco o dia todo, bolos, salgados e lanches. Delivery pelo WhatsApp.">
 <meta name="twitter:image" content="https://padaria-bessamar.vercel.app/og-image.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<!-- sitemap.xml e robots.txt: arquivos separados, entregues junto com este index.html -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Padaria Bessamar",
 "image":"https://padaria-bessamar.vercel.app/og-image.jpg","url":"https://padaria-bessamar.vercel.app/",
@@ -33,9 +34,9 @@
 "openingHoursSpecification":[
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"06:00","closes":"20:00"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:00","closes":"19:00"}],
+"sameAs":["https://www.instagram.com/padariabessamar/"],
 "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","reviewCount":"1100","bestRating":"5"}}
 </script>
-<!-- geo (latitude/longitude) NÃO informado: adicionar "geo":{"@type":"GeoCoordinates",...} quando confirmado. priceRange foi derivado do menor e do maior preço do cardápio real. -->
 <style>
 :root{--brand:#7A0A14;--dark:#4F060D;--gold:#D8A94F;--bg:#FBF8F5;--text:#2A1416;--muted:#6B5558;--line:#EBDFDC;--soft:#F5ECE8;--serif:"Fraunces",Georgia,serif;--sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -59,10 +60,12 @@ a{color:var(--brand)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.logo{font:700 1.3rem var(--serif);letter-spacing:.1em;color:#fff;text-decoration:none}
+.logo{flex:none;display:flex;align-items:center;min-height:48px}.logo img{width:190px}.flogo{width:240px;margin-bottom:16px}
 nav{display:none;gap:22px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:12px 0}nav a:hover{color:var(--gold)}
 .status{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}
-.dot{width:10px;height:10px;border-radius:50%;background:#C9C2C2;flex:none}.dot.on{background:#3DDC84}
+.dot{width:10px;height:10px;border-radius:50%;background:#C9C2C2;flex:none}.dot.on{background:#3DDC84}.dot.mid{background:var(--gold)}
+.status .sh{display:none}
+.dnote{font-size:.92rem;margin:12px 0 0}.hero .dnote{font-size:.92rem;margin:12px 0 0;color:#F5E4E5}
 .bar{background:var(--dark);color:#fff;font-size:.9rem;text-align:center;padding:8px 12px}
 .hero{background:linear-gradient(160deg,var(--brand),var(--dark));color:#fff;padding:0}
 .hero .w{display:grid;gap:32px;padding-top:44px;padding-bottom:52px;align-items:center}
@@ -71,6 +74,7 @@ nav{display:none;gap:22px}nav a{color:#fff;text-decoration:none;font-weight:600;
 figure{margin:0}
 figure img{width:100%;border-radius:14px;background:var(--line)}
 .hero figure img{aspect-ratio:4/5;object-fit:cover;max-height:560px}
+.hero .trust{font-size:.95rem;color:#F5E4E5;margin:16px 0 0;max-width:none}.trust span{white-space:nowrap}.trust a{color:#F5E4E5}.trust .star{color:var(--gold)}
 .cards{display:grid;gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
 .card p{margin:0;color:var(--muted)}
@@ -83,6 +87,8 @@ figure img{width:100%;border-radius:14px;background:var(--line)}
 .item h3{margin:0}.pr{font-weight:700;color:var(--brand);white-space:nowrap}
 .item p{margin:0;color:var(--muted);font-size:.95rem}.item .btn{justify-self:start}
 .note{font-size:.9rem;color:var(--muted);margin-top:16px}
+.mais{margin-top:24px}.mais h3{margin-bottom:10px}.mais p{color:var(--muted);margin:12px 0}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem}
 .big{text-align:center;margin-top:36px;padding:32px 20px;background:var(--brand);color:#fff;border-radius:16px}
 .big p{color:#F5E4E5}
 .split{display:grid;gap:28px;align-items:center}
@@ -91,36 +97,78 @@ figure img{width:100%;border-radius:14px;background:var(--line)}
 blockquote{margin:0}
 .rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;font-weight:700}
 address{font-style:normal}
-.map{width:100%;height:300px;border:0;border-radius:14px;margin-top:16px;background:var(--line)}
+.media{display:grid;gap:16px}
+.fach img{width:100%;height:300px;object-fit:cover;object-position:center 18%;border-radius:14px}
+.map{width:100%;height:300px;border:0;border-radius:14px;background:var(--line)}
 table{border-collapse:collapse;width:100%;max-width:420px}td{padding:6px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;font-weight:700}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:48px}
+summary{cursor:pointer;padding:14px 52px 14px 18px;font-weight:700;min-height:48px;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--brand);font:700 1.25rem/28px var(--sans);text-align:center}
+details[open] summary::after{content:"−";background:var(--brand);color:#fff}
+details[open] summary{color:var(--brand)}
 details p{padding:0 18px;color:var(--muted)}
 .ph{border:2px dashed var(--muted);border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
 footer{background:var(--dark);color:#F1DDDF;padding:44px 0 24px;font-size:.95rem}
 footer a{color:#fff}footer h2{font-size:1.1rem;color:var(--gold)}
 footer .g{display:grid;gap:24px}footer ul{list-style:none;padding:0;margin:0}footer li{padding:5px 0}
 .fine{margin-top:28px;font-size:.85rem;opacity:.85}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Encomendas: passos + formulário que só monta a mensagem do WhatsApp */
+.steps{list-style:none;counter-reset:s;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:center}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font:700 1rem/34px var(--serif);text-align:center}
+.prazo{font-weight:700;color:var(--brand)}
+.encf{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;margin-top:6px}
+.encf h3{margin:0}
+.fld{display:grid;gap:6px;margin:0;border:0;padding:0;min-width:0}
+.fld label,.fld legend{font-weight:700;font-size:.95rem;padding:0}.fld legend{margin-bottom:6px}
+.fld label span{font-weight:400;color:var(--muted)}
+.encf input:not([type=radio]),.encf select,.encf textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--muted);border-radius:10px;background:#fff;font:400 1rem var(--sans);color:var(--text)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border:1px solid var(--muted);border-radius:999px;font-weight:600;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--brand);margin:0}
+.opts label:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.g2{display:grid;gap:14px}
+.fnote{font-size:.85rem;color:var(--muted);margin:0}
+.encf .btn{width:100%}
+/* Pedido com vários itens ("sacola" do WhatsApp) */
+.qa{display:flex}
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qb{width:44px;height:44px;border-radius:50%;border:2px solid var(--brand);background:#fff;color:var(--brand);font:700 1.3rem/1 var(--sans);cursor:pointer}
+.qb:hover{background:var(--soft)}
+.qn{min-width:2ch;text-align:center;font-weight:700}
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-top:3px solid var(--gold);box-shadow:0 -2px 14px rgba(0,0,0,.18);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.obar .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.osum{margin:0;flex:1 1 0;font-size:.95rem;line-height:1.35}.osum strong{white-space:nowrap}
+#oclear{flex:none;padding:8px 14px}
+.obar .dnote{margin:0;flex:1 1 100%;font-size:.85rem;color:var(--muted);order:2}
+#osend{flex:1 1 100%;order:3}
+body.has-order .sticky{display:none}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.18)}
 .sticky .btn{flex:1}
+@media(min-width:480px){.g2{grid-template-columns:1fr 1fr}}
 @media(min-width:768px){
-body{padding-bottom:0}.sticky{display:none}nav{display:flex}
+#osend{flex:none}.obar .dnote{order:4}
+body{padding-bottom:0}.sticky{display:none}
 .hero .w{grid-template-columns:1.1fr .9fr}
 .cards.c3{grid-template-columns:repeat(3,1fr)}.items{grid-template-columns:1fr 1fr}
 .split{grid-template-columns:1fr 1fr}footer .g{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:420px){.status span.l{display:none}header .btn{padding:8px 14px}}
+@media(min-width:960px){nav{display:flex}}
+.hb{white-space:nowrap}.hb .bs{display:none}
+@media(max-width:420px){.hb .bl{display:none}.hb .bs{display:inline}.status span.l{display:none}.status .sh{display:inline}.status{font-size:.82rem;line-height:1.2}.logo img{width:142px}header .w{gap:8px}header .btn{padding:8px 14px}}
+@media(max-width:345px){.logo img{width:118px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
-<div class="bar">Delivery de segunda a sábado, das 8h às 16h</div>
 <header>
 <div class="w">
-<a class="logo" href="#topo" aria-label="Padaria Bessamar, início">BESSAMAR</a>
+<a class="logo" href="#topo" aria-label="Padaria Bessamar, início"><img src="img/logo-bessamar.webp" width="900" height="245" alt=""></a>
 <nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#encomendas">Encomendas</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a><a href="#faq">Dúvidas</a></nav>
 <div class="status" role="status" aria-live="polite"><i class="dot" id="dot"></i><span id="st">Verificando horário…</span></div>
-<a class="btn s" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener">Pedir delivery</a>
+<a class="btn s hb" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener" aria-label="Pedir delivery pelo WhatsApp"><span class="bl">Pedir delivery</span><span class="bs" aria-hidden="true">Pedir</span></a>
 </div>
 </header>
 
@@ -134,8 +182,9 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <a class="btn" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener">Pedir delivery no WhatsApp</a>
 <a class="btn o" href="#cardapio">Ver cardápio</a>
 </div>
+<p class="dnote" hidden></p>
+<p class="trust"><span><a href="#avaliacoes" aria-label="Nota 4,3 de 5 no Google"><span class="star" aria-hidden="true">★</span> 4,3 no Google</a></span> · <span>+1.100 avaliações</span> · <span>Desde 1985 no Jardim Oceania</span></p>
 </div>
-<!-- Foto real: pão francês no forno. Acima da dobra: sem lazy. -->
 <figure><img src="img/pao-frances.webp" width="399" height="501" alt="Pão francês fresco saindo do forno na Padaria Bessamar" fetchpriority="high"></figure>
 </div>
 </section>
@@ -146,7 +195,7 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <p class="lead">Do café da manhã ao lanche da tarde, tudo no mesmo balcão.</p>
 <div class="cards c3">
 <div class="card"><h3>Pão francês fresco</h3><p>Saindo o dia todo, como contam os clientes.</p></div>
-<div class="card"><h3>Bolos, salgados e doces</h3><p>Variedade com bom preço.</p></div>
+<div class="card"><h3>Bolos, salgados e doces</h3><p>Bolos, salgados para festa, tortas e doces.</p></div>
 <div class="card"><h3>Lanches</h3><p>Sanduíches, hambúrguer, cuscuz, pamonha, omelete e crepioca.</p></div>
 </div>
 </div>
@@ -155,19 +204,22 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <section class="alt" id="cardapio" aria-labelledby="t-card">
 <div class="w">
 <h2 id="t-card">Cardápio</h2>
-<p class="lead">Toque em “Pedir” e o WhatsApp abre com o nome do item já escrito.</p>
+<p class="lead">Toque em “+ Adicionar”, junte os itens e mande tudo numa mensagem só pelo WhatsApp.</p>
 <div class="tabs" role="tablist" aria-label="Categorias do cardápio" id="tabs"></div>
 <ul class="items" id="items" role="tabpanel" aria-live="polite"></ul>
+<noscript><p><a class="btn" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener">Pedir no WhatsApp</a></p></noscript>
 <p class="note">Valores do cardápio do salão, sujeitos a alteração. Para o cardápio completo, chame no WhatsApp.</p>
-<!--
- PLACEHOLDERS (substituir antes de publicar): todo item marcado "[ITEM A CONFIRMAR — substituir]" com preço "[R$ 0,00]"
- nas categorias Bolos e Doces, Salgados e Bebidas NÃO é produto real. Edite o array MENU no script no fim do arquivo.
- Itens reais (8): Pão com manteiga, Pão com ovo, Sanduíche de queijo, Sanduíche de presunto, Queijo com presunto, Peito de peru, Bauru, Americano Bessamar.
--->
+<div class="mais">
+<h3>Também temos</h3>
+<ul class="chips"><li>Pãezinhos brioche</li><li>Pão australiano</li><li>Pão de batata</li><li>Pão de milho</li><li>Pão de queijo</li><li>Salgados para festa</li><li>Torta salgada de frango</li><li>Pão gelado de frango</li><li>Bolos e doces</li><li>Rabanada</li></ul>
+<p>Preços na loja ou pelo WhatsApp.</p>
+<a class="btn o" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20saber%20o%20pre%C3%A7o%20de%3A%20" target="_blank" rel="noopener">Perguntar preço no WhatsApp</a>
+</div>
 <div class="big">
 <h3 style="font-size:1.6rem">Fome? Peça agora.</h3>
 <p>Delivery de segunda a sábado, das 8h às 16h.</p>
 <a class="btn" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener">Pedir delivery no WhatsApp</a>
+<p class="dnote" hidden></p>
 </div>
 </div>
 </section>
@@ -177,9 +229,27 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <div>
 <h2 id="t-enc">Encomendas para festa</h2>
 <p>Bolos e salgados para aniversário, reunião ou evento. Conte a data e a quantidade de pessoas e a gente responde com o orçamento.</p>
-<a class="btn" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20bolos%20e%20salgados%20para%20festa.%20Data%20do%20evento%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+<ol class="steps">
+<li>Diga o que quer (bolo, salgados ou os dois)</li>
+<li>Informe a data e quantas pessoas ou quantos salgados</li>
+<li>Receba o orçamento pelo WhatsApp e confirme</li>
+</ol>
+<p class="prazo">Peça com antecedência para garantir a data.</p>
+<form class="encf" id="encf" hidden aria-labelledby="t-encf">
+<h3 id="t-encf">Monte seu pedido de orçamento</h3>
+<div class="fld"><label for="ef-tipo">O que você quer</label><select id="ef-tipo" name="tipo" required><option value="Bolo">Bolo</option><option value="Salgados">Salgados</option><option value="Bolo e salgados">Bolo e salgados</option></select></div>
+<div class="g2">
+<div class="fld"><label for="ef-data">Data do evento</label><input id="ef-data" name="data" type="date" required></div>
+<div class="fld" id="ef-pes-f"><label for="ef-pes">Número de pessoas <span id="ef-pes-op" hidden>(opcional)</span></label><input id="ef-pes" name="pessoas" type="number" min="1" step="1" inputmode="numeric" required></div>
 </div>
-<!-- Foto real: bolo e salgados. -->
+<div class="fld" id="ef-qtd-f" hidden><label for="ef-qtd">Quantidade de salgados</label><select id="ef-qtd" name="qtd" disabled><option value="" selected disabled>Escolha a quantidade</option><option value="50 unidades">50 unidades</option><option value="100 unidades">100 unidades</option><option value="200 unidades">200 unidades</option><option value="300 unidades">300 unidades</option><option value="Mais de 300 unidades">Mais de 300 (diga nas observações)</option></select></div>
+<fieldset class="fld"><legend>Como vai receber</legend><div class="opts"><label><input type="radio" name="receber" value="Retirada na loja" checked> Retirada na loja</label><label><input type="radio" name="receber" value="Entrega"> Entrega</label></div></fieldset>
+<div class="fld"><label for="ef-obs">Observações <span>(opcional)</span></label><textarea id="ef-obs" name="obs" rows="3" placeholder="Sabor do bolo, tipos de salgado, endereço da entrega…"></textarea></div>
+<button class="btn" type="submit">Pedir orçamento no WhatsApp</button>
+<p class="fnote">Nada é enviado por este site: o WhatsApp abre com a mensagem pronta e você revisa antes de mandar.</p>
+</form>
+<a class="btn" id="enc-fb" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20bolos%20e%20salgados%20para%20festa.%20Data%20do%20evento%3A%20%0AQuantidade%20de%20pessoas%3A%20" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+</div>
 <figure><img loading="lazy" src="img/bolo-salgados.webp" width="387" height="516" alt="Bolo com chocolate e morangos ao lado de bandejas de salgados da Padaria Bessamar"></figure>
 </div>
 </section>
@@ -189,15 +259,13 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <h2 id="t-av">Quem prova, recomenda</h2>
 <div class="rate"><span class="stars" aria-hidden="true">★★★★☆</span><span>Nota 4,3 no Google · +1.100 avaliações</span></div>
 <div class="cards c3">
-<blockquote class="card"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>“Ótimos produtos e o melhor pão francês de João Pessoa.”</p></blockquote>
-<blockquote class="card"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>“Ótimo atendimento e variedade de bolos (bom preço e gostosos), salgados e doces.”</p></blockquote>
-<blockquote class="card"><div class="stars" aria-label="5 estrelas">★★★★★</div><p>“Pães, biscoitos, água, sucos, saladas de frutas, pamonhas, frutas frescas no kg.”</p></blockquote>
+<blockquote class="card"><p>“Ótimos produtos e o melhor pão francês de João Pessoa.”</p></blockquote>
+<blockquote class="card"><p>“Ótimo atendimento e variedade de bolos (bom preço e gostosos), salgados e doces.”</p></blockquote>
+<blockquote class="card"><p>“Pães, biscoitos, água, sucos, saladas de frutas, pamonhas, frutas frescas no kg.”</p></blockquote>
 </div>
-<!-- Estrelas dos depoimentos: nota individual não informada; ajustar se necessário. -->
 <div class="row" style="margin-top:22px">
 <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Padaria%20Bessamar%20Av.%20Fernando%20Luiz%20Henriques%20dos%20Santos%2C%20839%20Jardim%20Oceania%20Jo%C3%A3o%20Pessoa%20PB" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
 <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Padaria%20Bessamar%20Av.%20Fernando%20Luiz%20Henriques%20dos%20Santos%2C%20839%20Jardim%20Oceania%20Jo%C3%A3o%20Pessoa%20PB" target="_blank" rel="noopener">Avaliar no Google</a>
-<!-- PENDENTE: trocar os dois links acima pelo link direto de avaliações / "Escrever avaliação" do perfil no Google (precisa do Place ID real). -->
 </div>
 </div>
 </section>
@@ -207,7 +275,6 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <h2 id="t-loc">Onde estamos</h2>
 <div class="split" style="align-items:start">
 <div>
-<figure style="margin-bottom:18px"><img loading="lazy" src="img/fachada.webp" width="335" height="597" alt="Fachada da Padaria Bessamar, número 839, no Jardim Oceania" style="max-height:340px;width:auto;margin:0 auto"></figure>
 <address>Av. Fernando Luiz Henriques dos Santos, 839<br>Jardim Oceania, João Pessoa - PB, 58037-050</address>
 <p style="margin-top:14px"><strong>Telefone fixo:</strong> <a href="tel:+558332464170">(83) 3246-4170</a><br><strong>WhatsApp delivery:</strong> <a href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener">(83) 99602-4170</a></p>
 <h3>Horários</h3>
@@ -220,7 +287,10 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Fernando%20Luiz%20Henriques%20dos%20Santos%2C%20839%20-%20Jardim%20Oceania%2C%20Jo%C3%A3o%20Pessoa%20-%20PB%2C%2058037-050">Traçar rota</a>
 </div>
 </div>
-<iframe class="map" title="Mapa com a localização da Padaria Bessamar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20Fernando%20Luiz%20Henriques%20dos%20Santos%2C%20839%20-%20Jardim%20Oceania%2C%20Jo%C3%A3o%20Pessoa%20-%20PB%2C%2058037-050&output=embed"></iframe>
+<div class="media">
+<figure class="fach"><img loading="lazy" src="img/fachada.webp" width="335" height="597" alt="Fachada da Padaria Bessamar, número 839, no Jardim Oceania"></figure>
+<iframe class="map" title="Mapa com a localização da Padaria Bessamar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps?q=Av.%20Fernando%20Luiz%20Henriques%20dos%20Santos%2C%20839%20-%20Jardim%20Oceania%2C%20Jo%C3%A3o%20Pessoa%20-%20PB%2C%2058037-050&output=embed"></iframe>
+</div>
 </div>
 </div>
 </section>
@@ -228,23 +298,19 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <section class="alt" id="faq" aria-labelledby="t-faq">
 <div class="w">
 <h2 id="t-faq">Dúvidas frequentes</h2>
-<!-- Respostas marcadas [A CONFIRMAR] não foram informadas: preencher com os dados reais. -->
-<details><summary>Qual a taxa e o raio de entrega?</summary><p>[A CONFIRMAR — taxa e raio]. Chame no WhatsApp (83) 99602-4170 e informe seu endereço.</p></details>
-<details><summary>Quais formas de pagamento vocês aceitam?</summary><p>[A CONFIRMAR — formas de pagamento].</p></details>
-<details><summary>Com quanta antecedência devo encomendar bolos e salgados?</summary><p>[A CONFIRMAR — prazo de encomenda]. Peça o orçamento pelo WhatsApp com a data do evento.</p></details>
-<details><summary>Tem estacionamento?</summary><p>[A CONFIRMAR — estacionamento].</p></details>
-<details><summary>A que horas sai o pão quente?</summary><p>O pão francês sai fresco o dia todo. [A CONFIRMAR — horários das fornadas].</p></details>
+<details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Aceitamos cartão de crédito. Para pagar o delivery de outro jeito, pergunte no WhatsApp (83) 99602-4170.</p></details>
+<details><summary>A que horas sai o pão quente?</summary><p>O pão francês sai fresco o dia todo.</p></details>
 <details><summary>Tem delivery no domingo?</summary><p>Não. O delivery funciona de segunda a sábado, das 8h às 16h. A padaria abre aos domingos, das 7h às 19h.</p></details>
-<details><summary>Onde vejo o cardápio completo?</summary><p>Chame no WhatsApp (83) 99602-4170 e peça o cardápio completo. Os itens acima são o cardápio do salão.</p></details>
-<details><summary>Vocês atendem eventos?</summary><p>Atendemos encomendas de bolos e salgados para festa. [A CONFIRMAR — atendimento em local de evento]. Peça orçamento pelo WhatsApp.</p></details>
+<details><summary>Onde vejo o cardápio completo?</summary><p>Na loja o cardápio completo fica no QR code das mesas. Pelo celular, veja os destaques Pães, Salgadaria, Confeitaria e Gourmet no <a href="https://www.instagram.com/padariabessamar/" target="_blank" rel="noopener">Instagram @padariabessamar</a>, ou peça a lista no WhatsApp (83) 99602-4170.</p></details>
+<details><summary>Vocês atendem eventos?</summary><p>Atendemos encomendas de bolos e salgados para festa. Peça orçamento pelo WhatsApp.</p></details>
 </div>
 </section>
 
 <section aria-labelledby="t-ig">
 <div class="w">
 <h2 id="t-ig">Acompanhe a Bessamar</h2>
-<!-- INSTAGRAM: link/perfil precisa ser confirmado antes de publicar. Inserir o link real e remover este bloco tracejado. -->
-<div class="ph">Instagram da padaria: @padariabessamar</div>
+<p class="lead">No Instagram tem foto dos pães, salgados e doces do dia, os horários e o menu das datas especiais.</p>
+<a class="btn" href="https://www.instagram.com/padariabessamar/" target="_blank" rel="noopener">Ver @padariabessamar no Instagram</a>
 </div>
 </section>
 </main>
@@ -252,22 +318,31 @@ body{padding-bottom:0}.sticky{display:none}nav{display:flex}
 <footer>
 <div class="w">
 <div class="g">
-<div><h2>Padaria Bessamar</h2><address>Av. Fernando Luiz Henriques dos Santos, 839<br>Jardim Oceania, João Pessoa - PB<br>58037-050</address></div>
+<div><h2><img class="flogo" src="img/logo-bessamar.webp" width="900" height="245" alt="Padaria Bessamar" loading="lazy"></h2><address>Av. Fernando Luiz Henriques dos Santos, 839<br>Jardim Oceania, João Pessoa - PB<br>58037-050</address></div>
 <div><h2>Horários</h2><p>Padaria: seg a sáb 6h–20h, dom 7h–19h<br>Delivery: seg a sáb 8h–16h</p></div>
 <div><h2>Contato</h2><p>Telefone fixo: <a href="tel:+558332464170">(83) 3246-4170</a><br>WhatsApp delivery: <a href="https://wa.me/5583996024170" target="_blank" rel="noopener">(83) 99602-4170</a></p></div>
 <div><h2>Seções</h2><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#encomendas">Encomendas</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#local">Onde estamos</a></li><li><a href="#faq">Dúvidas</a></li></ul></div>
 </div>
-<!-- PENDENTE: preencher razão social, CNPJ e URL da política de privacidade -->
-<p class="fine">© <span id="ano">2026</span> Padaria Bessamar · Razão social: [A CONFIRMAR] · CNPJ: [A CONFIRMAR] · <a href="#">[Política de privacidade — A CONFIRMAR]</a></p>
+<p class="fine">© <span id="ano">2026</span> Padaria e Pastelaria Bessamar Ltda · CNPJ 08.848.491/0001-37</p>
 </div>
 </footer>
 
 <div class="sticky"><a class="btn" href="https://wa.me/5583996024170?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Padaria%20Bessamar." target="_blank" rel="noopener">Pedir delivery</a><a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Fernando%20Luiz%20Henriques%20dos%20Santos%2C%20839%20-%20Jardim%20Oceania%2C%20Jo%C3%A3o%20Pessoa%20-%20PB%2C%2058037-050">Ver rota</a></div>
 
+<div class="obar" id="obar" hidden>
+<div class="w">
+<p class="osum" id="osum"></p>
+<button type="button" class="btn o s" id="oclear">Limpar</button>
+<p class="dnote" hidden></p>
+<a class="btn" id="osend" href="https://wa.me/5583996024170" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+</div>
+</div>
+<p class="sr" id="olive" aria-live="polite"></p>
+
 <script>
 (function(){
 var PH="[ITEM A CONFIRMAR — substituir]",PP="[R$ 0,00]",D="Descrição a confirmar";
-/* MENU: itens reais = os 8 do salão. Os com PH/PP são PLACEHOLDERS: substituir. */
+/* MENU: categorias só com PH ficam escondidas até ganharem itens reais. */
 var MENU=[
 ["Pães",[["Pão com manteiga","Pão com manteiga, simples e no ponto.","R$ 4,00"],["Pão com ovo","Pão com ovo, para o café da manhã.","R$ 5,50"]]],
 ["Bolos e Doces",[[PH,D,PP],[PH,D,PP]]],
@@ -276,26 +351,79 @@ var MENU=[
 ["Bebidas",[[PH,D,PP],[PH,D,PP]]]];
 var $=function(s){return document.querySelector(s)};
 var tabs=$("#tabs"),list=$("#items");
-function wa(n){return "https://wa.me/5583996024170?text="+encodeURIComponent("Olá! Quero pedir: "+n+" (Padaria Bessamar).")}
-function show(i){
-Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j==i)});
-list.innerHTML=MENU[i][1].map(function(x){var ph=x[0]===PH;
+/* Pedido com vários itens: O = ordem em que os itens entraram, Q = quantidade por chave "categoria-item".
+   Fica só na memória da aba (sessionStorage), sem cookies e sem servidor. Trocar de aba não zera o pedido. */
+var O=[],Q={},cur=0,WA="https://wa.me/5583996024170?text=";
+try{var sv=JSON.parse(sessionStorage.getItem("bsm-pedido")||"null");if(sv&&sv.o)sv.o.forEach(function(k){if(!/^\d+-\d+$/.test(k))return;var x=it(k);if(x&&x[0]!==PH&&sv.q[k]>0&&!Q[k]){O.push(k);Q[k]=Math.min(99,sv.q[k]|0)}})}catch(e){}
+function it(k){var p=String(k).split("-"),m=MENU[+p[0]];return m&&m[1][+p[1]]}
+function num(s){return parseFloat(String(s).replace(/[^\d,]/g,"").replace(",","."))||0} /* "R$ 8,90" -> 8.9 */
+function brl(n){return "R$ "+n.toFixed(2).replace(".",",")}
+function ctl(k,x){var q=Q[k]||0;
+return q?'<div class="qty" role="group" aria-label="Quantidade de '+x[0]+'"><button type="button" class="qb" data-k="'+k+'" data-a="dec" aria-label="Tirar 1 '+x[0]+'">−</button><span class="qn">'+q+'<span class="sr"> no pedido</span></span><button type="button" class="qb" data-k="'+k+'" data-a="inc" aria-label="Pôr mais 1 '+x[0]+'">+</button></div>'
+:'<button type="button" class="btn s" data-k="'+k+'" data-a="add" aria-label="Adicionar '+x[0]+' ao pedido">+ Adicionar</button>'}
+function show(i){cur=i;
+Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.i==i)});
+list.innerHTML=MENU[i][1].map(function(x,j){var ph=x[0]===PH;
 return '<li class="item"><div class="t"><h3>'+x[0]+'</h3><span class="pr">'+x[2]+'</span></div><p>'+x[1]+'</p>'+
-(ph?'':'<a class="btn s" target="_blank" rel="noopener" href="'+wa(x[0])+'" aria-label="Pedir '+x[0]+' no WhatsApp">Pedir no WhatsApp</a>')+'</li>'}).join("");
+(ph?'':'<div class="qa">'+ctl(i+"-"+j,x)+'</div>')+'</li>'}).join("");
 list.setAttribute("aria-label",MENU[i][0])}
-tabs.innerHTML=MENU.map(function(m,i){return '<button class="tab" role="tab" type="button" data-i="'+i+'">'+m[0]+'</button>'}).join("");
+var ob=$("#obar");
+function save(){try{sessionStorage.setItem("bsm-pedido",JSON.stringify({o:O,q:Q}))}catch(e){}}
+function bar(msg){var n=0,t=0,lines=O.map(function(k){var x=it(k),q=Q[k];n+=q;t+=q*num(x[2]);return q+"x "+x[0]+" ("+x[2]+")"});
+ob.hidden=!n;document.body.classList.toggle("has-order",!!n);
+if(n){$("#osum").innerHTML='Seu pedido: <strong>'+n+(n>1?" itens":" item")+'</strong> · Total estimado <strong>'+brl(t)+'</strong>';
+$("#osend").href=WA+encodeURIComponent("Olá! Quero fazer um pedido na Padaria Bessamar:\n"+lines.join("\n")+"\nTotal estimado: "+brl(t)+"\nEndereço para entrega: ")}
+document.body.style.paddingBottom=n?ob.offsetHeight+"px":""; /* a barra substitui a .sticky e não cobre o rodapé */
+if(msg)$("#olive").textContent=msg+(n?" "+n+(n>1?" itens":" item")+" no pedido.":"")}
+list.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;
+var k=b.dataset.k,a=b.dataset.a,x=it(k);if(!x||x[0]===PH)return;
+var q=Math.min(99,(Q[k]||0)+(a==="dec"?-1:1));
+if(q>0){if(!Q[k])O.push(k);Q[k]=q}else{delete Q[k];O.splice(O.indexOf(k),1)}
+var box=b.closest(".qa");box.innerHTML=ctl(k,x);
+(box.querySelector('[data-a="'+(q?(a==="add"?"inc":a):"add")+'"]')||box.querySelector("[data-a]")).focus();
+save();bar(a==="dec"?(q?"Quantidade alterada.":"Item removido."):"Item adicionado.")});
+$("#oclear").addEventListener("click",function(){O=[];Q={};save();show(cur);bar("Pedido limpo.");var f=list.querySelector("[data-a]");if(f)f.focus()});
+window.addEventListener("resize",function(){bar()});
+/* Só vira aba a categoria com pelo menos 1 item real (x[0]!==PH). As categorias só com placeholder
+   continuam no MENU e a aba volta a aparecer sozinha quando o dono preencher itens reais. */
+var VIS=[];MENU.forEach(function(m,i){if(m[1].some(function(x){return x[0]!==PH}))VIS.push(i)});
+tabs.innerHTML=VIS.map(function(i){return '<button class="tab" role="tab" type="button" data-i="'+i+'">'+MENU[i][0]+'</button>'}).join("");
 tabs.addEventListener("click",function(e){if(e.target.dataset.i!=null)show(+e.target.dataset.i)});
-show(0);
+show(VIS[0]);bar();
+
+/* Encomendas: monta a mensagem e abre o WhatsApp. Nada é enviado a servidor. */
+var ef=$("#encf");
+if(ef){var E=ef.elements;
+try{E.data.min=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Fortaleza",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}
+ef.hidden=false;$("#enc-fb").hidden=true;
+/* Bolo: pede pessoas (define o tamanho). Salgados: pede a quantidade, pessoas vira opcional. Os dois: pede ambos. */
+function tipo(){var t=E.tipo.value,sal=t!=="Bolo",bolo=t!=="Salgados";
+$("#ef-qtd-f").hidden=!sal;E.qtd.disabled=!sal;E.qtd.required=sal;
+E.pessoas.required=bolo;$("#ef-pes-op").hidden=bolo}
+E.tipo.addEventListener("change",tipo);tipo();
+ef.addEventListener("submit",function(e){e.preventDefault();
+var d=E.data.value.split("-"),obs=E.obs.value.trim();
+var m="Olá! Quero um orçamento de encomenda na Padaria Bessamar.\nTipo: "+E.tipo.value+"\nData: "+d[2]+"/"+d[1]+"/"+d[0]+(E.qtd.disabled?"":"\nSalgados: "+E.qtd.value)+(E.pessoas.value?"\nPessoas: "+E.pessoas.value:"")+"\nRetirada/Entrega: "+E.receber.value+(obs?"\nObservações: "+obs:"");
+window.open(WA+encodeURIComponent(m),"_blank","noopener")})}
 
 var H={0:[7,19]};for(var d=1;d<7;d++)H[d]=[6,20];
+var DL=[8,16]; /* delivery: seg a sáb, 8h às 16h; domingo sem delivery */
 function f(n){return n+"h"}
+function st(dotCls,longTxt,shortTxt){
+$("#dot").className="dot"+dotCls;
+$("#st").innerHTML='<span class="l">'+longTxt+'</span><span class="sh">'+shortTxt+'</span>'}
 function status(){
 var el=$("#st"),dot=$("#dot");
 try{
 var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Fortaleza",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),g=function(t){return p.filter(function(x){return x.type===t})[0].value};
 var day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),t=(+g("hour")%24)+(+g("minute"))/60,h=H[day],open=t>=h[0]&&t<h[1];
-dot.className="dot"+(open?" on":"");
-el.textContent=open?"Aberto agora · fecha às "+f(h[1]):"Fechado · abre às "+f(t<h[0]?h[0]:H[(day+1)%7][0]);
+var dOpen=day!==0&&t>=DL[0]&&t<DL[1];
+if(dOpen)st(" on","Delivery aberto · até "+f(DL[1]),"Delivery aberto");
+else if(open)st(" mid","Loja aberta até "+f(h[1])+" · delivery fechado","Delivery fechado");
+else st("","Fechado · abre às "+f(t<h[0]?h[0]:H[(day+1)%7][0]),"Fechado");
+var quando=(day!==0&&t<DL[0])?"hoje":(day===6?"segunda":"amanhã");
+Array.prototype.forEach.call(document.querySelectorAll(".dnote"),function(n){
+n.textContent="Delivery volta "+quando+" às "+f(DL[0])+".";n.hidden=dOpen});
 }catch(e){el.textContent="Confira os horários"}}
 status();setInterval(status,60000);
 var y=new Date().getFullYear();
